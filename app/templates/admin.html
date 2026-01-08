@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+
+{% block title %}Панель администратора - News App{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="admin-header">
+            <h1><i class="fas fa-cog"></i> Панель администратора</h1>
+        </div>
+
+        <!-- Табы -->
+        <div class="admin-tabs">
+            <button class="tab-btn active" onclick="showTab('users')">
+                <i class="fas fa-users"></i> Пользователи
+            </button>
+            <button class="tab-btn" onclick="showTab('roles')">
+                <i class="fas fa-user-tag"></i> Роли
+            </button>
+            <button class="tab-btn" onclick="showTab('audit')">
+                <i class="fas fa-history"></i> Аудит
+            </button>
+        </div>
+
+        <!-- Таб: Пользователи -->
+        <div id="tab-users" class="tab-content active">
+            <div class="table-header">
+                <h2>Пользователи</h2>
+                <div class="table-actions">
+                    <input type="text" id="user-search" placeholder="Поиск пользователей..."
+                           class="search-input" onkeyup="searchUsers()">
+                </div>
+            </div>
+            <div id="users-table" class="data-table-container">
+                <div class="loading"><i class="fas fa-spinner fa-spin"></i> Загрузка...</div>
+            </div>
+        </div>
+
+        <!-- Таб: Роли -->
+        <div id="tab-roles" class="tab-content">
+            <div class="table-header">
+                <h2>Роли и разрешения</h2>
+                <button class="btn btn-primary" onclick="showCreateRoleModal()">
+                    <i class="fas fa-plus"></i> Создать роль
+                </button>
+            </div>
+            <div id="roles-table" class="data-table-container">
+                <div class="loading"><i class="fas fa-spinner fa-spin"></i> Загрузка...</div>
+            </div>
+        </div>
+
+        <!-- Таб: Аудит -->
+        <div id="tab-audit" class="tab-content">
+            <div class="table-header">
+                <h2>Логи аудита</h2>
+            </div>
+            <div id="audit-table" class="data-table-container">
+                <div class="loading"><i class="fas fa-spinner fa-spin"></i> Загрузка...</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Модальное окно управления ролями пользователя -->
+<div id="user-roles-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2><i class="fas fa-user-tag"></i> Управление ролями</h2>
+            <button onclick="closeModal('user-roles-modal')" class="modal-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <h3 id="user-roles-name"></h3>
+            <div id="user-roles-list" class="roles-list"></div>
+            <div class="form-group">
+                <label>Добавить роль:</label>
+                <select id="add-role-select" class="form-control">
+                    <option value="">Выберите роль</option>
+                </select>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button onclick="closeModal('user-roles-modal')" class="btn btn-secondary">Закрыть</button>
+            <button onclick="addRoleToUser()" class="btn btn-primary">Добавить роль</button>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно создания роли -->
+<div id="create-role-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2><i class="fas fa-user-tag"></i> Создать роль</h2>
+            <button onclick="closeModal('create-role-modal')" class="modal-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label for="role-name">Название роли *</label>
+                <input type="text" id="role-name" class="form-control" placeholder="Например: moderator">
+            </div>
+            <div class="form-group">
+                <label for="role-description">Описание</label>
+                <textarea id="role-description" class="form-control" rows="3"
+                          placeholder="Описание роли и её назначения"></textarea>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button onclick="closeModal('create-role-modal')" class="btn btn-secondary">Отмена</button>
+            <button onclick="createRole()" class="btn btn-primary">Создать</button>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно управления разрешениями роли -->
+<div id="role-permissions-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2><i class="fas fa-key"></i> Разрешения роли</h2>
+            <button onclick="closeModal('role-permissions-modal')" class="modal-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <h3 id="role-permissions-name"></h3>
+            <div id="role-permissions-list" class="permissions-list"></div>
+            <button onclick="showAddPermissionModal()" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Добавить разрешение
+            </button>
+        </div>
+        <div class="modal-footer">
+            <button onclick="closeModal('role-permissions-modal')" class="btn btn-secondary">Закрыть</button>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно добавления разрешения -->
+<div id="add-permission-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2><i class="fas fa-plus"></i> Добавить разрешение</h2>
+            <button onclick="closeModal('add-permission-modal')" class="modal-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label for="permission-resource">Ресурс *</label>
+                <select id="permission-resource" class="form-control">
+                    <option value="">Выберите ресурс</option>
+                    <option value="news">Новости (news)</option>
+                    <option value="users">Пользователи (users)</option>
+                    <option value="comments">Комментарии (comments)</option>
+                    <option value="roles">Роли (roles)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="permission-action">Действие *</label>
+                <select id="permission-action" class="form-control">
+                    <option value="">Выберите действие</option>
+                    <option value="create">Создание (create)</option>
+                    <option value="read">Чтение (read)</option>
+                    <option value="update">Обновление (update)</option>
+                    <option value="delete">Удаление (delete)</option>
+                    <option value="publish">Публикация (publish)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="permission-description">Описание</label>
+                <input type="text" id="permission-description" class="form-control"
+                       placeholder="Описание разрешения">
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button onclick="closeModal('add-permission-modal')" class="btn btn-secondary">Отмена</button>
+            <button onclick="addPermissionToRole()" class="btn btn-primary">Добавить</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}

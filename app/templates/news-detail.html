@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} - News App{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <!-- Навигация -->
+        <div class="breadcrumb">
+            <a href="/"><i class="fas fa-home"></i> Главная</a>
+            <i class="fas fa-chevron-right"></i>
+            <a href="/news">Новости</a>
+            <i class="fas fa-chevron-right"></i>
+            <span>{{ title }}</span>
+        </div>
+
+        <!-- Новость -->
+        <article class="news-detail">
+            <div class="news-detail-header">
+                <span class="news-category">{{ category }}</span>
+                <h1>{{ title }}</h1>
+                <div class="news-meta">
+                    <span><i class="fas fa-user"></i>
+                        <span id="author-name">{{ author_name }}</span>
+                    </span>
+                    <span><i class="fas fa-calendar"></i>
+                        <span id="publish-date">{{ publish_date }}</span>
+                    </span>
+                    <span><i class="fas fa-eye"></i> <span id="views-count">0</span></span>
+                </div>
+            </div>
+
+            <div class="news-detail-content">
+                {{ content|safe }}
+            </div>
+
+            <div class="news-detail-actions">
+                <button id="edit-news-btn" class="btn btn-secondary" style="display: none;">
+                    <i class="fas fa-edit"></i> Редактировать
+                </button>
+                <button id="delete-news-btn" class="btn btn-danger" style="display: none;">
+                    <i class="fas fa-trash"></i> Удалить
+                </button>
+                <button id="publish-news-btn" class="btn btn-success" style="display: none;">
+                    <i class="fas fa-paper-plane"></i> Опубликовать
+                </button>
+            </div>
+        </article>
+
+        <!-- Комментарии -->
+        <section class="comments-section">
+            <h2><i class="fas fa-comments"></i> Комментарии</h2>
+
+            <!-- Форма добавления комментария -->
+            <div id="comment-form-container" style="display: none;">
+                <form id="comment-form" onsubmit="addComment(event)">
+                    <div class="form-group">
+                        <textarea id="comment-content" class="form-control" rows="4"
+                                  placeholder="Напишите комментарий..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Отправить
+                    </button>
+                </form>
+            </div>
+
+            <div id="comments-list">
+                <div class="loading"><i class="fas fa-spinner fa-spin"></i> Загрузка...</div>
+            </div>
+        </section>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const NEWS_ID = {{ news_id }};
+</script>
+<script src="{{ url_for('static', filename='js/news-detail.js') }}"></script>
+{% endblock %}

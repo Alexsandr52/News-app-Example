@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Регистрация - News App{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <i class="fas fa-user-plus"></i>
+                <h1>Регистрация</h1>
+                <p>Создайте новый аккаунт</p>
+            </div>
+
+            <form id="register-form" onsubmit="register(event)">
+                <div id="register-error" class="alert alert-error" style="display: none;"></div>
+                <div id="register-success" class="alert alert-success" style="display: none;"></div>
+
+                <div class="form-group">
+                    <label for="short-username">Логин *</label>
+                    <div class="input-group">
+                        <i class="fas fa-at"></i>
+                        <input type="text" id="short-username" class="form-control" required
+                               placeholder="Уникальный логин (например, ivan_ivanov)">
+                    </div>
+                    <small class="form-text">Только латинские буквы, цифры и знак подчеркивания</small>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="username">Имя *</label>
+                        <div class="input-group">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="username" class="form-control" required
+                                   placeholder="Ваше имя">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="secondname">Фамилия *</label>
+                        <div class="input-group">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="secondname" class="form-control" required
+                                   placeholder="Ваша фамилия">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" class="form-control" required
+                               placeholder="your@email.com">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Пароль *</label>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" class="form-control" required
+                               placeholder="Минимум 6 символов">
+                    </div>
+                    <small class="form-text">Минимум 6 символов</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="password-confirm">Подтвердите пароль *</label>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password-confirm" class="form-control" required
+                               placeholder="Повторите пароль">
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-user-plus"></i> Зарегистрироваться
+                    </button>
+                </div>
+
+                <div class="auth-footer">
+                    <p>Уже есть аккаунт? <a href="/login">Войдите</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+{% endblock %}

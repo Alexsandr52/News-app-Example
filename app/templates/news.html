@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Новости - News App{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="news-page-header">
+            <h1><i class="fas fa-newspaper"></i> Новости</h1>
+
+            <!-- Фильтры -->
+            <div class="news-filters">
+                <select id="category-filter" class="filter-select">
+                    <option value="">Все категории</option>
+                </select>
+
+                <select id="status-filter" class="filter-select">
+                    <option value="published">Опубликованные</option>
+                    <option value="draft">Черновики</option>
+                </select>
+
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Поиск новостей...">
+                    <button onclick="searchNews()" class="btn btn-primary">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+
+                <button id="create-news-btn" class="btn btn-success" style="display: none;" onclick="showCreateNewsModal()">
+                    <i class="fas fa-plus"></i> Создать новость
+                </button>
+            </div>
+        </div>
+
+        <!-- Список новостей -->
+        <div id="news-container" class="news-list">
+            <div class="loading">
+                <i class="fas fa-spinner fa-spin"></i> Загрузка...
+            </div>
+        </div>
+
+        <!-- Пагинация -->
+        <div id="pagination" class="pagination"></div>
+    </div>
+</section>
+
+<!-- Модальное окно создания новости -->
+<div id="create-news-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2><i class="fas fa-plus"></i> Создать новость</h2>
+            <button onclick="closeModal('create-news-modal')" class="modal-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <form id="create-news-form" onsubmit="createNews(event)">
+            <div class="form-group">
+                <label for="news-title">Заголовок *</label>
+                <input type="text" id="news-title" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="news-category">Категория *</label>
+                <select id="news-category" class="form-control" required>
+                    <option value="">Выберите категорию</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="news-content">Содержание *</label>
+                <textarea id="news-content" class="form-control" rows="10" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="news-status">Статус</label>
+                <select id="news-status" class="form-control">
+                    <option value="draft">Черновик</option>
+                    <option value="published">Опубликовать</option>
+                </select>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" onclick="closeModal('create-news-modal')" class="btn btn-secondary">
+                    Отмена
+                </button>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Сохранить
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/news.js') }}"></script>
+{% endblock %}

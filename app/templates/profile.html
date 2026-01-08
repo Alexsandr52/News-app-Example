@@ -1,0 +1,220 @@
+{% extends "base.html" %}
+
+{% block title %}Профиль - News App{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="container">
+        <div class="profile-card">
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <h1 id="profile-fullname">Загрузка...</h1>
+                <p id="profile-roles" class="profile-roles"></p>
+            </div>
+
+            <div class="profile-content">
+                <!-- Информация о профиле -->
+                <div class="profile-section">
+                    <h2><i class="fas fa-user"></i> Личная информация</h2>
+                    <form id="profile-form" onsubmit="updateProfile(event)">
+                        <div id="profile-error" class="alert alert-error" style="display: none;"></div>
+                        <div id="profile-success" class="alert alert-success" style="display: none;"></div>
+
+                        <div class="form-group">
+                            <label for="short_username">Логин</label>
+                            <input type="text" id="short_username" class="form-control" readonly
+                                   placeholder="Логин пользователя">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="username">Имя</label>
+                            <input type="text" id="username" class="form-control" required
+                                   placeholder="Введите имя">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="secondname">Фамилия</label>
+                            <input type="text" id="secondname" class="form-control" required
+                                   placeholder="Введите фамилию">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" class="form-control" required
+                                   placeholder="Введите email">
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Сохранить изменения
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Изменение пароля -->
+                <div class="profile-section">
+                    <h2><i class="fas fa-lock"></i> Изменение пароля</h2>
+                    <form id="password-form" onsubmit="changePassword(event)">
+                        <div id="password-error" class="alert alert-error" style="display: none;"></div>
+                        <div id="password-success" class="alert alert-success" style="display: none;"></div>
+
+                        <div class="form-group">
+                            <label for="current_password">Текущий пароль</label>
+                            <input type="password" id="current_password" class="form-control" required
+                                   placeholder="Введите текущий пароль">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="new_password">Новый пароль</label>
+                            <input type="password" id="new_password" class="form-control" required
+                                   placeholder="Введите новый пароль (минимум 6 символов)">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirm_password">Подтверждение пароля</label>
+                            <input type="password" id="confirm_password" class="form-control" required
+                                   placeholder="Повторите новый пароль">
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-warning">
+                                <i class="fas fa-key"></i> Изменить пароль
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Статистика -->
+                <div class="profile-section">
+                    <h2><i class="fas fa-chart-bar"></i> Статистика</h2>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <i class="fas fa-newspaper"></i>
+                            <span class="stat-label">Новостей:</span>
+                            <span id="stat-news" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-comments"></i>
+                            <span class="stat-label">Комментариев:</span>
+                            <span id="stat-comments" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-calendar"></i>
+                            <span class="stat-label">Зарегистрирован:</span>
+                            <span id="stat-created" class="stat-value">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .profile-card {
+        max-width: 800px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        overflow: hidden;
+    }
+
+    .profile-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 40px 20px;
+        text-align: center;
+    }
+
+    .profile-avatar {
+        font-size: 80px;
+        margin-bottom: 15px;
+    }
+
+    .profile-header h1 {
+        margin: 0;
+        font-size: 28px;
+        font-weight: 600;
+    }
+
+    .profile-roles {
+        margin-top: 10px;
+        font-size: 14px;
+        opacity: 0.9;
+    }
+
+    .profile-content {
+        padding: 30px;
+    }
+
+    .profile-section {
+        margin-bottom: 30px;
+        padding-bottom: 30px;
+        border-bottom: 1px solid #e0e0e0;
+    }
+
+    .profile-section:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    .profile-section h2 {
+        margin-bottom: 20px;
+        color: #333;
+        font-size: 20px;
+    }
+
+    .profile-section h2 i {
+        color: #667eea;
+        margin-right: 10px;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+    }
+
+    .stat-item {
+        display: flex;
+        align-items: center;
+        padding: 15px;
+        background: #f8f9fa;
+        border-radius: 8px;
+    }
+
+    .stat-item i {
+        font-size: 24px;
+        color: #667eea;
+        margin-right: 15px;
+    }
+
+    .stat-label {
+        font-weight: 500;
+        color: #666;
+        margin-right: 10px;
+    }
+
+    .stat-value {
+        font-weight: 600;
+        color: #333;
+        margin-left: auto;
+    }
+
+    .form-control[readonly] {
+        background-color: #f8f9fa;
+        cursor: not-allowed;
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/profile.js') }}"></script>
+{% endblock %}

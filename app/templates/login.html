@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Вход - News App{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <i class="fas fa-sign-in-alt"></i>
+                <h1>Вход в систему</h1>
+                <p>Добро пожаловать обратно!</p>
+            </div>
+
+            <form id="login-form" onsubmit="login(event)">
+                <div id="login-error" class="alert alert-error" style="display: none;"></div>
+
+                <div class="form-group">
+                    <label for="username">Логин или Email</label>
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="username" class="form-control" required
+                               placeholder="Введите логин или email">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Пароль</label>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" class="form-control" required
+                               placeholder="Введите пароль">
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-sign-in-alt"></i> Войти
+                    </button>
+                </div>
+
+                <div class="auth-footer">
+                    <p>Нет аккаунта? <a href="/register">Зарегистрируйтесь</a></p>
+                </div>
+            </form>
+
+            <div class="auth-info">
+                <h3>Тестовые аккаунты:</h3>
+                <div class="test-accounts">
+                    <div class="test-account">
+                        <strong>Админ:</strong> admin / admin123
+                    </div>
+                    <div class="test-account">
+                        <strong>Редактор:</strong> editor1 / editor123
+                    </div>
+                    <div class="test-account">
+                        <strong>Журналист:</strong> journalist1 / journalist123
+                    </div>
+                    <div class="test-account">
+                        <strong>Читатель:</strong> reader1 / reader123
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+{% endblock %}

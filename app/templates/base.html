@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}News App{% endblock %}</title>
+    
+    <!-- CSS стили -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <!-- Иконки -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- ========================================
+         Навигационная панель
+         ======================================== -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="/">
+                    <i class="fas fa-newspaper"></i>
+                    News App
+                </a>
+            </div>
+            
+            <div class="nav-menu">
+                <a href="/" class="nav-link">
+                    <i class="fas fa-home"></i> Главная
+                </a>
+                <a href="/news" class="nav-link">
+                    <i class="fas fa-newspaper"></i> Новости
+                </a>
+                
+                <!-- Эти ссылки показываются только авторизованным пользователям -->
+                <div id="auth-links" class="auth-links" style="display: none;">
+                    <a href="/create" class="nav-link">
+                        <i class="fas fa-plus"></i> Создать
+                    </a>
+                    <a href="/admin" class="nav-link admin-link" style="display: none;">
+                        <i class="fas fa-cog"></i> Админка
+                    </a>
+                    <div class="nav-dropdown">
+                        <button class="nav-dropdown-btn">
+                            <i class="fas fa-user"></i>
+                            <span id="username-display">Пользователь</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="nav-dropdown-content">
+                            <a href="/profile">
+                                <i class="fas fa-user-circle"></i> Профиль
+                            </a>
+                            <a href="#" onclick="logout()">
+                                <i class="fas fa-sign-out-alt"></i> Выйти
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Ссылки для неавторизованных пользователей -->
+                <div id="guest-links" class="auth-links">
+                    <a href="/login" class="nav-link">
+                        <i class="fas fa-sign-in-alt"></i> Войти
+                    </a>
+                    <a href="/register" class="nav-link nav-link-primary">
+                        <i class="fas fa-user-plus"></i> Регистрация
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Мобильное меню -->
+            <button class="nav-toggle" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ========================================
+         Основной контент
+         ======================================== -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- ========================================
+         Футер
+         ======================================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>News App</h3>
+                    <p>Современная платформа для новостей с гибкой системой прав доступа</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Ссылки</h3>
+                    <ul>
+                        <li><a href="/">Главная</a></li>
+                        <li><a href="/news">Новости</a></li>
+                        <li><a href="/about">О проекте</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>API</h3>
+                    <p>Документация API доступна по адресу:</p>
+                    <code>/api</code>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================
+         JavaScript
+         ======================================== -->
+    <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

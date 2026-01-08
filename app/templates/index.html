@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}News App - Главная{% endblock %}
+
+{% block content %}
+<!-- Герой-секция -->
+<section class="hero">
+    <div class="container">
+        <h1>Добро пожаловать в News App</h1>
+        <p>Современная платформа для публикации и чтения новостей</p>
+        <div class="hero-buttons">
+            <a href="/news" class="btn btn-primary">
+                <i class="fas fa-newspaper"></i> Читать новости
+            </a>
+            <a href="/register" class="btn btn-secondary">
+                <i class="fas fa-user-plus"></i> Присоединиться
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Последние новости -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2><i class="fas fa-fire"></i> Последние новости</h2>
+            <a href="/news" class="btn-link">Все новости <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div id="latest-news" class="news-grid">
+            <div class="loading">
+                <i class="fas fa-spinner fa-spin"></i> Загрузка...
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Категории -->
+<section class="section section-bg">
+    <div class="container">
+        <h2><i class="fas fa-tags"></i> Категории</h2>
+        <div id="categories" class="categories-grid">
+            <div class="loading">
+                <i class="fas fa-spinner fa-spin"></i> Загрузка...
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Статистика -->
+<section class="section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <i class="fas fa-newspaper"></i>
+                <div class="stat-info">
+                    <h3 id="stat-news">0</h3>
+                    <p>Новостей</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-users"></i>
+                <div class="stat-info">
+                    <h3 id="stat-users">0</h3>
+                    <p>Пользователей</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-comments"></i>
+                <div class="stat-info">
+                    <h3 id="stat-comments">0</h3>
+                    <p>Комментариев</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/index.js') }}"></script>
+{% endblock %}
