@@ -267,7 +267,7 @@ pytest tests/test_auth.py::TestAuthentication::test_login_valid_credentials -v
 
 #### Регистрация
 ```bash
-POST /auth/register
+POST api/auth/register
 Content-Type: application/json
 
 {
@@ -281,7 +281,7 @@ Content-Type: application/json
 
 #### Вход
 ```bash
-POST /auth/login
+POST api/auth/login
 Content-Type: application/json
 
 {
@@ -308,13 +308,13 @@ Content-Type: application/json
 
 #### Получить список новостей
 ```bash
-GET /news/?status=published&category=Спорт&page=1&per_page=10
+GET api/news/?status=published&category=Спорт&page=1&per_page=10
 Authorization: Bearer <access_token>
 ```
 
 #### Создать новость
 ```bash
-POST /news/
+POST /api/news/
 Authorization: Bearer <access_token>
 Content-Type: application/json
 
@@ -328,7 +328,7 @@ Content-Type: application/json
 
 #### Опубликовать новость
 ```bash
-POST /news/<news_id>/publish
+POST /api/news/<news_id>/publish
 Authorization: Bearer <access_token>
 ```
 
